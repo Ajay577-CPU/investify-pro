@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>INVESTIFY Login</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#000,#1a0000,#300000);
+color:white;
+}
+
+.card{
+width:380px;
+padding:40px;
+border-radius:20px;
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(15px);
+box-shadow:0 0 30px rgba(255,0,0,0.2);
+}
+
+h1{
+text-align:center;
+color:gold;
+}
+
+input{
+width:100%;
+padding:15px;
+margin-top:15px;
+border:none;
+border-radius:12px;
+background:#111;
+color:white;
+}
+
+button{
+width:100%;
+padding:15px;
+margin-top:20px;
+border:none;
+border-radius:12px;
+background:linear-gradient(45deg,red,gold);
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:translateY(-3px);
+}
+
+a{
+color:gold;
+}
+
+.msg{
+color:#ff7675;
+text-align:center;
+margin-top:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>INVESTIFY</h1>
+
+<form method="POST">
+
+<input type="email" name="email" placeholder="Email" required>
+
+<input type="password" name="password" placeholder="Password" required>
+
+<button type="submit">Login</button>
+
+</form>
+
+<p class="msg">{{message}}</p>
+
+<p style="text-align:center;">
+Don't have account?
+<a href="/signup">Signup</a>
+</p>
+
+</div>
+
+</body>
+</html>

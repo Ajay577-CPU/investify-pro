@@ -1,0 +1,776 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>INVESTIFY PRO</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+background:#050505;
+color:white;
+overflow-x:hidden;
+transition:0.4s;
+}
+
+body.light{
+background:linear-gradient(135deg,#fdfbfb,#ebedee);
+color:#111;
+}
+
+body::before{
+content:"";
+position:fixed;
+width:600px;
+height:600px;
+background:radial-gradient(circle,rgba(255,0,0,0.18),transparent);
+top:-200px;
+right:-200px;
+z-index:-1;
+}
+
+body::after{
+content:"";
+position:fixed;
+width:500px;
+height:500px;
+background:radial-gradient(circle,rgba(255,215,0,0.12),transparent);
+bottom:-200px;
+left:-200px;
+z-index:-1;
+}
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 40px;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(15px);
+position:sticky;
+top:0;
+z-index:999;
+border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.logo{
+font-size:30px;
+font-weight:bold;
+background:linear-gradient(45deg,gold,red);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.right-top{
+display:flex;
+gap:15px;
+align-items:center;
+}
+
+.theme-btn{
+font-size:26px;
+cursor:pointer;
+}
+
+.logout-btn{
+padding:10px 18px;
+border:none;
+border-radius:12px;
+background:linear-gradient(45deg,#ff0000,gold);
+font-weight:bold;
+cursor:pointer;
+}
+
+.container{
+padding:30px;
+}
+
+.welcome{
+font-size:38px;
+font-weight:bold;
+margin-bottom:25px;
+}
+
+.dashboard-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:20px;
+}
+
+.card{
+background:linear-gradient(145deg,rgba(255,255,255,0.08),rgba(255,255,255,0.03));
+backdrop-filter:blur(18px);
+padding:25px;
+border-radius:25px;
+box-shadow:0 0 25px rgba(255,0,0,0.12);
+transition:0.3s;
+position:relative;
+overflow:hidden;
+}
+
+.card:hover{
+transform:translateY(-8px) scale(1.02);
+box-shadow:0 0 40px rgba(255,215,0,0.18);
+}
+
+.card h2{
+margin-bottom:15px;
+}
+
+.big-value{
+font-size:34px;
+font-weight:bold;
+color:gold;
+}
+
+.market-open{
+color:#00ff7f;
+font-weight:bold;
+}
+
+.market-closed{
+color:#ff4d4d;
+font-weight:bold;
+}
+
+.actions{
+display:flex;
+gap:10px;
+margin-top:15px;
+}
+
+.actions input{
+flex:1;
+padding:12px;
+border:none;
+border-radius:12px;
+background:#111;
+color:white;
+}
+
+body.light .actions input{
+background:#ffffff;
+color:black;
+border:1px solid #d1d5db;
+}
+
+.btn{
+padding:12px 16px;
+border:none;
+border-radius:12px;
+background:linear-gradient(45deg,#ff0000,gold);
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+}
+
+.btn:hover{
+transform:scale(1.05);
+}
+
+.graph-area{
+display:grid;
+grid-template-columns:2fr 1fr;
+gap:20px;
+margin-top:30px;
+}
+
+canvas{
+background:#111;
+border-radius:20px;
+padding:20px;
+}
+
+body.light canvas{
+background:linear-gradient(145deg,#ffffff,#f1f5f9);
+box-shadow:0 0 20px rgba(0,0,0,0.08);
+}
+
+.market-master{
+line-height:1.8;
+font-size:17px;
+}
+
+.stock-section{
+margin-top:40px;
+}
+
+.section-title{
+font-size:30px;
+margin-bottom:20px;
+}
+
+.stock-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:20px;
+}
+
+.stock-card{
+background:rgba(255,255,255,0.06);
+padding:25px;
+border-radius:25px;
+cursor:pointer;
+transition:0.3s;
+position:relative;
+overflow:hidden;
+}
+
+.stock-card:hover{
+transform:translateY(-10px);
+box-shadow:0 0 40px rgba(255,0,0,0.25);
+}
+
+.stock-name{
+font-size:28px;
+font-weight:bold;
+margin-bottom:10px;
+}
+
+.stock-price{
+font-size:30px;
+font-weight:bold;
+margin-bottom:10px;
+}
+
+.profit{
+color:#00ff7f;
+font-weight:bold;
+}
+
+.loss{
+color:#ff4d4d;
+font-weight:bold;
+}
+
+.quantity-box{
+margin-top:15px;
+}
+
+.quantity-box input{
+width:100%;
+padding:12px;
+border:none;
+border-radius:12px;
+margin-top:8px;
+background:#111;
+color:white;
+}
+
+body.light .quantity-box input{
+background:#ffffff;
+color:black;
+border:1px solid #d1d5db;
+}
+
+.stock-buttons{
+display:flex;
+gap:10px;
+margin-top:15px;
+}
+
+.suggestions{
+margin-top:40px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.suggestion-card{
+padding:25px;
+border-radius:20px;
+background:linear-gradient(145deg,rgba(255,0,0,0.18),rgba(255,215,0,0.08));
+backdrop-filter:blur(15px);
+}
+
+.table-container{
+margin-top:40px;
+overflow-x:auto;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:15px;
+}
+
+th,td{
+padding:18px;
+text-align:left;
+border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.modal{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.8);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:9999;
+}
+
+.modal-content{
+width:90%;
+max-width:900px;
+background:#0f0f0f;
+padding:30px;
+border-radius:30px;
+position:relative;
+box-shadow:0 0 50px rgba(255,0,0,0.25);
+}
+
+body.light .modal-content{
+background:white;
+}
+
+.close-btn{
+position:absolute;
+right:25px;
+top:20px;
+font-size:32px;
+cursor:pointer;
+}
+
+.analytics-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:15px;
+margin-top:25px;
+}
+
+.analytics-card{
+background:rgba(255,255,255,0.05);
+padding:20px;
+border-radius:20px;
+}
+
+.live-dot{
+width:10px;
+height:10px;
+border-radius:50%;
+background:#00ff7f;
+display:inline-block;
+animation:pulse 1s infinite;
+margin-right:8px;
+}
+
+@keyframes pulse{
+0%{transform:scale(1);opacity:1;}
+50%{transform:scale(1.5);opacity:0.5;}
+100%{transform:scale(1);opacity:1;}
+}
+
+@media(max-width:900px){
+.graph-area{
+grid-template-columns:1fr;
+}
+
+header{
+padding:20px;
+}
+
+.container{
+padding:20px;
+}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">INVESTIFY PRO</div>
+
+<div class="right-top">
+
+<div class="theme-btn" onclick="toggleTheme()">🌙</div>
+
+<a href="/logout">
+<button class="logout-btn">Logout</button>
+</a>
+
+</div>
+
+</header>
+
+<div class="container">
+
+<div class="welcome">🚀 Welcome {{username}}</div>
+
+<div class="dashboard-grid">
+
+<div class="card">
+<h2>Wallet Balance</h2>
+<div class="big-value">₹{{wallet.balance}}</div>
+
+<form action="/wallet/add" method="POST">
+<div class="actions">
+<input type="number" name="amount" placeholder="Add Funds" required>
+<button class="btn">Add</button>
+</div>
+</form>
+
+<form action="/wallet/withdraw" method="POST">
+<div class="actions">
+<input type="number" name="amount" placeholder="Withdraw" required>
+<button class="btn">Withdraw</button>
+</div>
+</form>
+
+</div>
+
+<div class="card">
+<h2>Portfolio Value</h2>
+<div class="big-value" id="portfolioValue">₹4,58,400</div>
+<p class="profit">+18.4% Overall Growth</p>
+</div>
+
+<div class="card">
+<h2>Today's Profit/Loss</h2>
+<div class="big-value" id="profitLoss">+₹14,280</div>
+<p class="profit">Live Market Tracking</p>
+</div>
+
+<div class="card">
+<h2>Market Status</h2>
+<p>
+<span class="live-dot"></span>
+<span id="marketStatus"></span>
+</p>
+<br>
+<p id="liveTime"></p>
+<br>
+<p>
+Tomorrow Market:<br>
+9:15 AM - 3:30 PM
+</p>
+</div>
+
+</div>
+
+<div class="graph-area">
+
+<div class="card">
+<h2>Portfolio Growth</h2>
+<canvas id="portfolioChart"></canvas>
+</div>
+
+<div class="card market-master">
+<h2>Market Master</h2>
+<br>
+<p>💡 “Be fearful when others are greedy and greedy when others are fearful.”</p>
+<br>
+<p>🔥 Trending Momentum: Reliance</p>
+<p>⚡ Best Growth: Tata Motors</p>
+<p>💎 Long-Term Pick: TCS</p>
+<p>📈 High Volume: Infosys</p>
+</div>
+
+</div>
+
+<div class="stock-section">
+
+<div class="section-title">Live Market Stocks</div>
+
+<div class="stock-grid" id="stockGrid">
+
+</div>
+
+</div>
+
+<div class="suggestions">
+
+<div class="suggestion-card">
+<h2>🔥 Trending Stocks</h2>
+<p>Reliance, Tata Motors, Infosys</p>
+</div>
+
+<div class="suggestion-card">
+<h2>💎 Long Term</h2>
+<p>TCS and HDFC showing strong fundamentals</p>
+</div>
+
+<div class="suggestion-card">
+<h2>⚡ High Risk / Reward</h2>
+<p>Volatile growth detected in Tata Motors</p>
+</div>
+
+</div>
+
+<div class="table-container">
+
+<h2>Transaction History</h2>
+
+<table>
+<tr>
+<th>Type</th>
+<th>Stock</th>
+<th>Amount</th>
+<th>Status</th>
+<th>Date</th>
+</tr>
+
+{% for t in transactions %}
+<tr>
+<td>{{t.type}}</td>
+<td>{{t.stock_name}}</td>
+<td>₹{{t.amount}}</td>
+<td>{{t.status}}</td>
+<td>{{t.created_at}}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+</div>
+
+<div class="modal" id="stockModal">
+<div class="modal-content">
+
+<div class="close-btn" onclick="closeModal()">×</div>
+
+<h1 id="modalStockName"></h1>
+<br>
+
+<canvas id="stockChart"></canvas>
+
+<div class="analytics-grid">
+
+<div class="analytics-card">
+<h3>Market Cap</h3>
+<p>₹14.2T</p>
+</div>
+
+<div class="analytics-card">
+<h3>Day High</h3>
+<p id="dayHigh">₹0</p>
+</div>
+
+<div class="analytics-card">
+<h3>Day Low</h3>
+<p id="dayLow">₹0</p>
+</div>
+
+<div class="analytics-card">
+<h3>Volume</h3>
+<p>12.8M</p>
+</div>
+
+</div>
+
+</div>
+</div>
+
+<script>
+
+const stocks = [
+{name:'Reliance',price:2850,change:2.5},
+{name:'TCS',price:4020,change:1.8},
+{name:'Infosys',price:1540,change:-1.2},
+{name:'HDFC',price:1780,change:2.1},
+{name:'Tata Motors',price:980,change:-2.3},
+{name:'Wipro',price:540,change:1.4},
+{name:'ICICI Bank',price:1220,change:2.9},
+{name:'Adani Power',price:690,change:-1.8},
+{name:'Bharat Forge',price:1450,change:3.2},
+{name:'Zomato',price:210,change:4.1},
+{name:'Paytm',price:890,change:-2.6},
+{name:'Tech Mahindra',price:1670,change:1.1}
+]
+
+const stockGrid = document.getElementById('stockGrid')
+
+function renderStocks(){
+
+stockGrid.innerHTML=''
+
+stocks.forEach(stock=>{
+
+const className = stock.change >=0 ? 'profit':'loss'
+const symbol = stock.change >=0 ? '↑':'↓'
+
+stockGrid.innerHTML += `
+
+<div class="stock-card" onclick="openModal('${stock.name}',${stock.price})">
+
+<div class="stock-name">${stock.name}</div>
+
+<div class="stock-price">₹${stock.price.toFixed(2)}</div>
+
+<div class="${className}">
+${stock.change.toFixed(2)}% ${symbol}
+</div>
+
+<div class="quantity-box">
+<input type="number" placeholder="Quantity">
+</div>
+
+<div class="stock-buttons">
+<button class="btn">Buy</button>
+<button class="btn">Sell</button>
+<button class="btn">Watchlist</button>
+</div>
+
+</div>
+
+`
+
+})
+
+}
+
+renderStocks()
+
+setInterval(()=>{
+
+stocks.forEach(stock=>{
+
+let movement = (Math.random()*6-3)
+
+stock.price += movement
+stock.change += (Math.random()*2-1)
+
+})
+
+renderStocks()
+
+},3000)
+
+const ctx = document.getElementById('portfolioChart')
+
+new Chart(ctx, {
+    type:'line',
+    data:{
+        labels:['Jan','Feb','Mar','Apr','May','Jun','Jul'],
+        datasets:[{
+            label:'Growth',
+            data:[12000,19000,17000,25000,31000,40000,52000],
+            borderColor:'gold',
+            tension:0.5,
+            fill:false
+        }]
+    }
+})
+
+let stockChart
+
+function openModal(name,price){
+
+const modal = document.getElementById('stockModal')
+
+modal.style.display='flex'
+
+document.getElementById('modalStockName').innerText=name
+
+document.getElementById('dayHigh').innerText='₹'+(price+40).toFixed(2)
+document.getElementById('dayLow').innerText='₹'+(price-35).toFixed(2)
+
+const chartCtx = document.getElementById('stockChart')
+
+if(stockChart){
+stockChart.destroy()
+}
+
+stockChart = new Chart(chartCtx, {
+    type:'line',
+    data:{
+        labels:['2019','2020','2021','2022','2023','2024','2025'],
+        datasets:[{
+            label:name+' Performance',
+            data:[120,180,150,260,320,420,510],
+            borderColor:'red',
+            tension:0.5
+        }]
+    }
+})
+
+}
+
+function closeModal(){
+document.getElementById('stockModal').style.display='none'
+}
+
+function toggleTheme(){
+
+const body = document.body
+
+body.classList.toggle('light')
+
+if(body.classList.contains('light')){
+localStorage.setItem('theme','light')
+}else{
+localStorage.setItem('theme','dark')
+}
+
+}
+
+window.onload = ()=>{
+
+if(localStorage.getItem('theme')==='light'){
+document.body.classList.add('light')
+}
+
+}
+
+function updateMarketStatus(){
+
+const now = new Date()
+const day = now.getDay()
+const hour = now.getHours()
+const minute = now.getMinutes()
+
+const totalMinutes = hour * 60 + minute
+const openMinutes = 9 * 60 + 15
+const closeMinutes = 15 * 60 + 30
+
+const marketText = document.getElementById('marketStatus')
+
+if(day === 0 || day === 6){
+marketText.innerHTML = '<span class="market-closed">🔴 Market Closed</span>'
+}
+else if(totalMinutes >= openMinutes && totalMinutes <= closeMinutes){
+marketText.innerHTML = '<span class="market-open">🟢 Market Open</span>'
+}
+else{
+marketText.innerHTML = '<span class="market-closed">🔴 Market Closed</span>'
+}
+
+document.getElementById('liveTime').innerText = now.toLocaleTimeString()
+
+}
+
+updateMarketStatus()
+setInterval(updateMarketStatus,1000)
+
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
